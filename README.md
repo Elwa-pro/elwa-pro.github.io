@@ -1,6 +1,6 @@
 # elwa-pro.github.io
 
-Mon portfolio : https://elwa-pro.github.io
+Mon portfolio : https://elwa-pro.github.io (en anglais : https://elwa-pro.github.io/en/)
 
 C'est une baie serveur en 3D. On choisit un port du switch et on suit le câble jusqu'à la section.
 
