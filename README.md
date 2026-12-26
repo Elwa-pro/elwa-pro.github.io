@@ -13,9 +13,9 @@ La 3D tourne avec Three.js (`app.js`). Sur téléphone, ou si le navigateur ne g
 ## Sécurité
 
 - Une CSP sur chaque page : seuls les scripts du site tournent, reconnus par leur empreinte SHA-256.
-- Aucun script extérieur, aucun cookie. Le site lit deux adresses : l'API de GitHub pour le voyant, GoatCounter pour les visites.
+- Aucun script extérieur, aucun cookie. Le site lit une seule adresse, l'API de GitHub pour le voyant. Les visites sont comptées par une image de GoatCounter.
 - Les tests tournent à chaque mise en ligne et une fois par jour : secrets dans l'historique, CSP, liens, HTTPS, certificat.
-- Le voyant de la baie affiche leur dernier résultat, même s'il est rouge.
+- Le voyant de l'écran d'accueil affiche leur dernier résultat, même s'il est rouge.
 
 GitHub Pages ne permet pas de régler les en-têtes HTTP. La CSP est donc dans une balise `meta`, qui ne sait pas interdire l'affichage dans un cadre : un script s'en charge.
 
