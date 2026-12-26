@@ -13,15 +13,15 @@ csp_complete() {
   for d in "default-src 'none'" "object-src 'none'" "base-uri 'none'" "form-action 'none'"; do
     [[ $c == *"$d"* ]] || return 1
   done
-  # les scripts libres sont interdits
-  [[ $(grep -o "script-src [^;]*" <<<"$c") != *unsafe* ]]
+  # ni script ni style libre
+  [[ $c != *unsafe* ]]
 }
-# chaque script écrit dans la page doit avoir son empreinte dans la CSP
+# chaque script et chaque style de la page doit avoir son empreinte dans la CSP
 empreintes() {
   python3 - "$1" <<'PY'
 import base64, hashlib, re, sys
 h = open(sys.argv[1], encoding='utf-8', newline='').read()
-for s in re.findall(r'<script>([\s\S]*?)</script>', h):
+for _, s in re.findall(r'<(script|style)>([\s\S]*?)</\1>', h):
     e = base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
     if f"'sha256-{e}'" not in h:
         sys.exit(1)
@@ -41,7 +41,7 @@ locaux() {
 for p in $PAGES; do
   f=$p.html
   verifie "$f : CSP stricte" csp_complete "$f"
-  verifie "$f : empreinte de chaque script" empreintes "$f"
+  verifie "$f : empreinte de chaque script et style" empreintes "$f"
   verifie "$f : aucun script extérieur" sans_script_exterieur "$f"
   verifie "$f : aucun JavaScript dans les balises" sans_attribut_js "$f"
   verifie "$f : liens externes protégés" liens_proteges "$f"

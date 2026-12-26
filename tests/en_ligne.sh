@@ -22,7 +22,7 @@ curl -s "$SITE/" | grep -q 'Content-Security-Policy' && ok "CSP en ligne" || ech
 
 jours=$(( ($(date -d "$(echo | openssl s_client -servername "${SITE#https://}" -connect "${SITE#https://}:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)" +%s) - $(date +%s)) / 86400 ))
 [ "$jours" -gt 7 ] && ok "certificat valable encore $jours jours" || echec "certificat : $jours jours"
-echo | openssl s_client -tls1_1 -servername "${SITE#https://}" -connect "${SITE#https://}:443" 2>/dev/null | grep -q 'Cipher is [A-Z]' && echec "TLS 1.1 accepté" || ok "TLS 1.1 refusé"
+echo | openssl s_client -tls1_1 -cipher 'DEFAULT:@SECLEVEL=0' -servername "${SITE#https://}" -connect "${SITE#https://}:443" 2>/dev/null | grep -q 'Cipher is [A-Z]' && echec "TLS 1.1 accepté" || ok "TLS 1.1 refusé"
 
 for u in https://github.com/Elwa-pro/prometheus-grafana-monitoring https://github.com/Elwa-pro/wordpress-docker-compose-nfs; do
   attend "projet ${u##*/}" "$u" 200
