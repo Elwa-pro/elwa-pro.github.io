@@ -1,0 +1,4 @@
+Contact: mailto:wahid.elmagaes@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: fr, en, ar
+Canonical: https://elwa-pro.github.io/.well-known/security.txt

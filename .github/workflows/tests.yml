@@ -1,0 +1,43 @@
+name: Tests du site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+# lecture seule : ce travail ne peut rien modifier
+permissions:
+  contents: read
+
+concurrency:
+  group: tests
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Secrets dans l'historique
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz
+          echo "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks git . --no-banner --redact
+      - name: Fichiers du dépôt
+        run: bash tests/fichiers.sh
+      - name: Attente de la mise en ligne
+        run: |
+          for i in $(seq 40); do
+            [ "$(curl -s "https://elwa-pro.github.io/version.txt?$RANDOM")" = "$(cat version.txt)" ] && exit 0
+            sleep 10
+          done
+          echo "La nouvelle version n'est pas en ligne après 7 minutes" && exit 1
+      - name: Site en ligne
+        run: bash tests/en_ligne.sh
