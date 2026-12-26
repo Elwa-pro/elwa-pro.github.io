@@ -6,6 +6,8 @@ Mon portfolio : https://elwa-pro.github.io (aussi en [anglais](https://elwa-pro.
 
 C'est une baie serveur en 3D. On choisit un port du switch et on suit le câble jusqu'à la section. Pour aller vite, tout tient sur [une page](https://elwa-pro.github.io/essentiel.html).
 
+La langue s'adapte au visiteur, avec les CV qui vont avec : le script regarde les langues du navigateur et le fuseau horaire. L'adresse IP n'est envoyée à aucun service de localisation. Un clic sur une autre langue est retenu dans le navigateur.
+
 La 3D tourne avec Three.js (`app.js`). Sur téléphone, ou si le navigateur ne gère pas la 3D, c'est `simple.html` qui s'affiche.
 
 ## Sécurité

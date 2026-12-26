@@ -30,8 +30,18 @@ done
 
 if command -v google-chrome >/dev/null; then
   for p in simple.html essentiel.html; do
-    timeout 60 google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=5000 --dump-dom "$SITE/$p" 2>/dev/null | grep -q 'wahid.elmagaes@gmail.com' \
+    timeout 60 google-chrome --headless --accept-lang=fr-FR,fr --disable-gpu --no-sandbox --virtual-time-budget=5000 --dump-dom "$SITE/$p" 2>/dev/null | grep -q 'wahid.elmagaes@gmail.com' \
       && ok "/$p s'affiche dans Chrome" || echec "/$p ne s'affiche pas dans Chrome"
+  done
+  # la langue suit le navigateur et le fuseau horaire du visiteur
+  langue() {
+    TZ=$2 timeout 60 google-chrome --headless --accept-lang="$1" --disable-gpu --no-sandbox --virtual-time-budget=5000 --dump-dom "$SITE/essentiel.html" 2>/dev/null \
+      | grep -oE '<html[^>]*lang="[a-z]+"' | grep -oE '"[a-z]+"' | head -1 | tr -d '"'
+  }
+  for cas in "fr fr-FR,fr Europe/Paris" "en en-GB,en Europe/London" "ar ar-EG,ar Africa/Cairo"; do
+    read -r attendu nav fuseau <<< "$cas"
+    vu=$(langue "$nav" "$fuseau")
+    [ "$vu" = "$attendu" ] && ok "langue automatique : $attendu ($fuseau)" || echec "langue automatique : $vu au lieu de $attendu ($fuseau)"
   done
 fi
 echo; echo "$KO échec(s)"; [ $KO -eq 0 ]
