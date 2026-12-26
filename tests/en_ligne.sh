@@ -9,7 +9,7 @@ code()  { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
 attend() { local c; c=$(code "$2"); if [ "$c" = "$3" ]; then ok "$1 ($c)"; else echec "$1 : $c au lieu de $3"; fi; }
 
 for p in "" simple.html essentiel.html en/ en/simple.html en/essentiel.html ar/ ar/simple.html ar/essentiel.html \
-         app.js cv-wahid-el-magaes-emploi.pdf cv-wahid-el-magaes-emploi.pdf cv-wahid-el-magaes-english.pdf \
+         app.js cv-wahid-el-magaes-fr.pdf cv-wahid-el-magaes-ats-fr.pdf cv-wahid-el-magaes-en.pdf cv-wahid-el-magaes-ats-en.pdf \
          wahid-el-magaes.vcf partage.jpg .well-known/security.txt; do
   attend "/$p répond" "$SITE/$p" 200
 done
