@@ -10,7 +10,7 @@ attend() { local c; c=$(code "$2"); if [ "$c" = "$3" ]; then ok "$1 ($c)"; else 
 
 for p in "" simple.html essentiel.html en/ en/simple.html en/essentiel.html ar/ ar/simple.html ar/essentiel.html \
          app.js cv-wahid-el-magaes-fr.pdf cv-wahid-el-magaes-ats-fr.pdf cv-wahid-el-magaes-en.pdf cv-wahid-el-magaes-ats-en.pdf \
-         wahid-el-magaes.vcf partage.jpg .well-known/security.txt; do
+         wahid-el-magaes.vcf wahid-el-magaes-en.vcf partage.jpg .well-known/security.txt; do
   attend "/$p répond" "$SITE/$p" 200
 done
 attend "page inconnue en 404" "$SITE/nexiste-pas" 404
@@ -24,7 +24,7 @@ jours=$(( ($(date -d "$(echo | openssl s_client -servername "${SITE#https://}" -
 [ "$jours" -gt 7 ] && ok "certificat valable encore $jours jours" || echec "certificat : $jours jours"
 echo | openssl s_client -tls1_1 -cipher 'DEFAULT:@SECLEVEL=0' -servername "${SITE#https://}" -connect "${SITE#https://}:443" 2>/dev/null | grep -q 'Cipher is [A-Z]' && echec "TLS 1.1 accepté" || ok "TLS 1.1 refusé"
 
-for u in https://github.com/Elwa-pro/prometheus-grafana-monitoring https://github.com/Elwa-pro/wordpress-docker-compose-nfs; do
+for u in https://github.com/Elwa-pro/prometheus-grafana-monitoring https://github.com/Elwa-pro/wordpress-docker-compose-nfs https://github.com/Elwa-pro/ospf-anycast-dns-debian; do
   attend "projet ${u##*/}" "$u" 200
 done
 
