@@ -6,7 +6,7 @@ ok()    { echo "ok     $1"; }
 echec() { echo "ECHEC  $1"; KO=$((KO + 1)); }
 verifie() { if "${@:2}"; then ok "$1"; else echec "$1"; fi; }
 
-PAGES="index simple essentiel en/index en/simple en/essentiel ar/index ar/simple ar/essentiel"
+PAGES="index simple essentiel en/index en/simple en/essentiel ar/index ar/simple ar/essentiel essai/index"
 
 csp_complete() {
   local c; c=$(grep -o 'Content-Security-Policy" content="[^"]*"' "$1") || return 1
