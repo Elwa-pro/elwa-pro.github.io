@@ -10,7 +10,7 @@ attend() { local c; c=$(code "$2"); if [ "$c" = "$3" ]; then ok "$1 ($c)"; else 
 
 for p in "" simple.html essentiel.html en/ en/simple.html en/essentiel.html ar/ ar/simple.html ar/essentiel.html \
          app.js cv-wahid-el-magaes-fr.pdf cv-wahid-el-magaes-ats-fr.pdf cv-wahid-el-magaes-en.pdf cv-wahid-el-magaes-ats-en.pdf \
-         wahid-el-magaes.vcf wahid-el-magaes-en.vcf partage.jpg .well-known/security.txt; do
+         wahid-el-magaes.vcf wahid-el-magaes-en.vcf partage.jpg .well-known/security.txt robots.txt sitemap.xml; do
   attend "/$p répond" "$SITE/$p" 200
 done
 attend "page inconnue en 404" "$SITE/nexiste-pas" 404

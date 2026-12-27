@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elwa-pro.github.io/sitemap.xml
